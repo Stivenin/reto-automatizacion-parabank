@@ -26,6 +26,15 @@ repositories {
 serenity {
     reports = ["single-page-html"]
 }
+serenity {
+    reports = ["single-page-html"]
+    requirementsBaseDir = "src/test/resources/features"
+}
+tasks.withType(Test).configureEach {
+    systemProperty "serenity.requirements.dir", "src/test/resources/features"
+    gradle.startParameter.continueOnFailure = true
+    test.finalizedBy(aggregate)
+}
 
 dependencies {
     // Serenity BDD

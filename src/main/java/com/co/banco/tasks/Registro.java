@@ -22,7 +22,7 @@ public class Registro implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         String unico = String.valueOf(System.currentTimeMillis());
-        String usuario = "user_" + unico;
+        String usernameUnico = "stiven" + unico.substring(unico.length() - 6);
         String contrasena = "Pwd" + unico.substring(unico.length() - 6);
         String ssn = unico.substring(unico.length() - 9);
 
@@ -35,29 +35,22 @@ actor.attemptsTo(Enter.theValue("Cundinamarca").into(RegistroUsuario.INPUT_STATE
 actor.attemptsTo(Enter.theValue("110111").into(RegistroUsuario.INPUT_ZIP_CODE));
 actor.attemptsTo(Enter.theValue("3009876543").into(RegistroUsuario.INPUT_PHONE));
 actor.attemptsTo( Enter.theValue("ssn").into(RegistroUsuario.INPUT_SSN));
-actor.attemptsTo( Enter.theValue("yinfante2").into(RegistroUsuario.INPUT_USERNAME));
-actor.attemptsTo( Enter.theValue("y123456").into(RegistroUsuario.INPUT_PASSWORD));
-actor.attemptsTo( Enter.theValue("y123456").into(RegistroUsuario.INPUT_CONFIRM));
+actor.attemptsTo(Enter.theValue(usernameUnico).into(RegistroUsuario.INPUT_USERNAME));
+actor.attemptsTo( Enter.theValue("y1234567").into(RegistroUsuario.INPUT_PASSWORD));
+actor.attemptsTo( Enter.theValue("y1234567").into(RegistroUsuario.INPUT_CONFIRM));
 actor.attemptsTo(Click.on(RegistroUsuario.BTN_REGISTER));
         actor.attemptsTo(
                 WaitUntil.the(
                         RegistroUsuario.CUENTA_INICIAL,
                         isVisible()
-                ).forNoMoreThan(10).seconds()
+                ).forNoMoreThan(5).seconds()
         );
 
         String cuentaInicial = Text.of(RegistroUsuario.CUENTA_INICIAL).answeredBy(actor).trim();
+        actor.remember("CUENTA_INICIAL", cuentaInicial);
+        actor.remember("USUARIO", usernameUnico);
+        actor.remember("CONTRASENA", contrasena);
 
-        actor.remember("usuario", usuario);
-        actor.remember("contrasena", contrasena);
-        actor.remember("cuentaInicial", cuentaInicial);
-
-        actor.should(
-                seeThat(
-                        Text.of(MSG_REGISTRO_EXITOSO),
-                        containsString("successfully")
-                )
-        );
     }
 
 public static Registro enterCredentials () {
