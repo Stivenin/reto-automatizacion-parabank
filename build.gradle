@@ -1,0 +1,64 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.0.1'
+}
+
+ext {
+    serenityVersion = '4.0.1'
+    cucumberVersion = '7.14.0'
+    poiVersion = '5.2.5'
+    webdrivermanagerVersion = '5.6.3'
+    healeniumVersion = '3.4.3'
+}
+
+group = 'com.co.credibanco'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+repositories {
+    mavenCentral()
+}
+
+serenity {
+    reports = ["single-page-html"]
+}
+
+dependencies {
+    // Serenity BDD
+    implementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
+
+    // Cucumber
+    implementation "io.cucumber:cucumber-java:${cucumberVersion}"
+
+    // JUnit (requerido por CucumberWithSerenity)
+    testImplementation 'junit:junit:4.13.2'
+
+    // Assertions
+    testImplementation 'org.assertj:assertj-core:3.24.2'
+
+    // WebDriver Manager
+    implementation "io.github.bonigarcia:webdrivermanager:${webdrivermanagerVersion}"
+
+    // Healenium
+    implementation "com.epam.healenium:healenium-web:${healeniumVersion}"
+
+    // Apache POI (Excel)
+    implementation "org.apache.poi:poi:${poiVersion}"
+    implementation "org.apache.poi:poi-ooxml:${poiVersion}"
+
+    // Logback (único logger permitido)
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+}
+
+tasks.withType(Test).configureEach {
+    gradle.startParameter.continueOnFailure = true
+    test.finalizedBy(aggregate)
+}
