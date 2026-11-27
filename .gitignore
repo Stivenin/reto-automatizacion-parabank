@@ -1,47 +1,60 @@
-.gradle
-build/
-!gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
-.kotlin
-
-### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
-*.iws
-*.iml
-*.ipr
-out/
-!**/src/main/**/out/
-!**/src/test/**/out/
-
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-
-### VS Code ###
-.vscode/
-
-### Mac OS ###
-.DS_Store
-target/
-build/
-.gradle/
+# IntelliJ IDEA
 .idea/
+*.iml
+
+# Gradle
+.gradle/
+build/
+
+# Maven
+target/
+
+# Java
+*.class
+out/
+
+# Logs
+*.log
+
+# Serenity Reports
+target/site/serenity/
+serenity-reports/
+
+# Archivos temporales
+tmp/
+temp/
+
+# Sistema Operativo Windows
+Thumbs.db
+Desktop.ini
+
+# Sistema Operativo macOS
+.DS_Store
+
+# Historiales y cachés
+.history/
+.cache/
+
+# Archivos de respaldo
+*.bak
+*.swp
+# IntelliJ
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+build/
+
+# Maven / Serenity
+target/
+
+# Java
+out/
+*.class
+
+# Logs
+*.log
+
+# Cachés
+.history/
