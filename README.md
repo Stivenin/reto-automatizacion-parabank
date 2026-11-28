@@ -2,315 +2,114 @@
 
 ## Descripción
 
-Proyecto de automatización desarrollado para la aplicación web ParaBank utilizando Java 17, Serenity BDD, Cucumber y el patrón Screenplay.
+Automatización de la aplicación de banca en línea [ParaBank](https://parabank.parasoft.com) con Java 17, Serenity BDD, Cucumber y el patrón Screenplay. Las pruebas validan el comportamiento funcional y la consistencia de los saldos después de cada operación.
 
-La solución automatiza los principales flujos de negocio de una aplicación de banca en línea, validando no solo el comportamiento funcional sino también las reglas de negocio y la consistencia matemática de los saldos después de cada operación.
+## Estado de los escenarios
 
-Aplicación bajo prueba:
-https://parabank.parasoft.com
+| # | Escenario | Validación | Estado |
+|---|-----------|------------|--------|
+| 1 | Registro de cliente | Se guardan usuario, contraseña y cuenta inicial | Automatizado |
+| 2 | Apertura de cuenta SAVINGS | La cuenta origen disminuye y la nueva queda con el depósito inicial | Automatizado |
+| 3 | Transferencia entre cuentas | La cuenta origen disminuye y la destino aumenta en el monto transferido | Automatizado |
+| 4 | Pago de servicio (Bill Pay) | Descuento del saldo y consulta en Find Transactions | Pendiente |
+| 5 | Préstamo con fondos insuficientes | Rechazo y mensaje esperado | Pendiente |
 
----
-
-## Objetivos Automatizados
-
-### Escenario 1 – Registro de Cliente
-
-- Registro de clientes con datos únicos generados dinámicamente.
-- Captura y almacenamiento de:
-    - Usuario
-    - Contraseña
-    - Número de cuenta inicial
-
-### Escenario 2 – Apertura de Cuenta
-
-- Consulta de saldo inicial.
-- Creación de cuenta tipo SAVINGS.
-- Validación matemática del movimiento de fondos entre cuentas.
-
-### Escenario 3 – Transferencia de Fondos
-
-- Captura de saldos origen y destino.
-- Transferencia de monto configurable.
-- Validación de saldos resultantes utilizando BigDecimal.
-
-### Escenario 4 – Pago de Servicios (Bill Pay)
-
-- Pago de servicio por monto definido.
-- Validación del descuento realizado.
-- Verificación de la transacción mediante Find Transactions.
-
-### Escenario 5 – Caso Negativo
-
-- Solicitud de préstamo con fondos insuficientes.
-- Validación de rechazo y mensaje esperado.
-
----
-
-## Stack Tecnológico
+## Stack tecnológico
 
 | Tecnología | Versión |
-|-----------|----------|
-| Java | 17+ |
-| Selenium WebDriver | Serenity Managed |
-| Serenity BDD | Última compatible |
-| Cucumber | Última compatible |
-| Screenplay Pattern | Serenity BDD |
-| Maven | 3.9+ |
-| JUnit | Según Serenity |
-| Git | Control de versiones |
+|------------|---------|
+| Java | 17 o superior |
+| Gradle (wrapper) | 9.6.0 |
+| Serenity BDD | 4.0.12 |
+| Cucumber | 7.14.0 |
+| JUnit | 4.13.2 |
+| Selenium WebDriver | Incluido por Serenity |
 
----
+## Requisitos previos
 
-## Requisitos Previos
-
-Antes de ejecutar el proyecto debe tener instalado:
-
-### Java
-
-```bash
-java --version
-```
-
-Versión requerida:
-
-```text
-Java 17 o superior
-```
-
-### Maven
-
-```bash
-mvn --version
-```
-
-Versión recomendada:
-
-```text
-Maven 3.9+
-```
-
-### Git
-
-```bash
-git --version
-```
-
-### Navegador
-
+- JDK 17 o superior (`java --version`)
+- Git (`git --version`)
 - Google Chrome
-- Microsoft Edge
+- Conexión a internet
 
----
+No es necesario instalar Gradle, porque el proyecto usa el wrapper.
 
 ## Instalación
 
-### Clonar el repositorio
-
 ```bash
-git clone https://github.com/usuario/parabank-automation.git
+git clone <URL-del-repositorio>
+cd CursoScreenplayCco
 ```
 
-### Ingresar al proyecto
+## Ejecución
 
-```bash
-cd parabank-automation
+En Windows (PowerShell):
+
+```powershell
+.\gradlew clean test aggregate
 ```
 
-### Descargar dependencias
+En Linux o macOS:
 
 ```bash
-mvn clean install -DskipTests
+./gradlew clean test aggregate
 ```
 
----
+## Reporte
 
-## Ejecución de Pruebas
-
-### Ejecutar todos los escenarios
-
-```bash
-mvn clean verify
-```
-
-### Ejecutar por tag
-
-Ejemplo:
-
-```bash
-mvn clean verify -Dcucumber.filter.tags="@registro"
-```
-
-o
-
-```bash
-mvn clean verify -Dcucumber.filter.tags="@transferencia"
-```
-
----
-
-## Generación de Reportes
-
-Serenity genera automáticamente los reportes al finalizar la ejecución.
-
-Para regenerar los reportes:
-
-```bash
-mvn serenity:aggregate
-```
-
-Reporte disponible en:
+Al terminar la ejecución, el reporte de Serenity queda en:
 
 ```text
 target/site/serenity/index.html
 ```
 
----
-
-## Estructura del Proyecto
+## Estructura del proyecto
 
 ```text
 src
-├── test
-│   ├── java
-│   │   ├── runners
-│   │   ├── stepdefinitions
-│   │   ├── tasks
-│   │   ├── interactions
-│   │   ├── questions
-│   │   ├── models
-│   │   ├── utils
-│   │   └── userinterfaces
-│   │
-│   └── resources
-│       ├── features
-│       │   ├── registro
-│       │   ├── apertura_cuenta
-│       │   ├── transferencias
-│       │   ├── billpay
-│       │   └── prestamos
-│       │
-│       └── serenity.conf
-│
-├── pom.xml
-└── README.md
+├── main/java/com/co/banco
+│   ├── questions        # Consultas sobre la aplicación
+│   ├── tasks            # Acciones de negocio
+│   ├── userinterfaces   # Localizadores (Targets)
+│   └── utils            # Conversión de valores monetarios
+└── test
+    ├── java/com/co/banco
+    │   ├── runners            # Ejecución de Cucumber
+    │   └── stepsdefinitions   # Implementación de los pasos
+    └── resources
+        ├── features           # Escenarios Gherkin
+        └── serenity.conf      # Configuración
 ```
 
-### Descripción de Carpetas
+## Diseño
 
-| Carpeta | Responsabilidad |
-|----------|----------------|
-| features | Escenarios Gherkin |
-| stepdefinitions | Implementación de pasos |
-| tasks | Acciones de negocio |
-| interactions | Acciones reutilizables |
-| questions | Obtención y validación de información |
-| userinterfaces | Localizadores (Targets) |
-| models | Objetos del dominio |
-| utils | Utilidades generales |
+- **Screenplay:** el actor ejecuta *Tasks*, interactúa con *Targets* y consulta el estado mediante *Questions*.
+- **Escenarios independientes:** el `Background` registra un cliente nuevo antes de cada escenario.
+- **Datos únicos:** el usuario se genera a partir de la hora de ejecución.
+- **Memoria del actor:** los datos se comparten entre pasos con `remember` y `recall`.
+- **Valores monetarios:** se manejan con `BigDecimal`. `ConversorMoneda` admite formatos como `$515.50` y `90,00 $`.
+- **Esperas explícitas:** se usa `WaitUntil`, sin `Thread.sleep()`.
 
----
+Datos guardados por el actor:
 
-## Patrón Implementado
+| Clave | Contenido |
+|-------|-----------|
+| `USUARIO`, `CONTRASENA` | Credenciales generadas |
+| `CUENTA_INICIAL` | Cuenta asignada en el registro |
+| `CUENTA_AHORROS` | Cuenta SAVINGS creada |
+| `SALDO_INICIAL_CUENTA_1` | Saldo origen antes de la apertura |
+| `DEPOSITO_APERTURA` | Depósito mínimo informado por el portal |
+| `SALDO_ORIGEN_ANTES`, `SALDO_DESTINO_ANTES` | Saldos antes de la transferencia |
+| `MONTO_TRANSFERENCIA` | Valor transferido |
 
-El proyecto sigue el patrón **Screenplay**, separando claramente las responsabilidades:
-
-- Actor
-- Tasks
-- Interactions
-- Questions
-- Targets
-
-Esto permite mayor mantenibilidad, reutilización y legibilidad del código.
-
----
-
-## Manejo de Datos
-
-Los datos generados durante la ejecución son almacenados mediante la memoria del actor:
-
-```java
-actor.remember("USERNAME", username);
-actor.remember("ACCOUNT_NUMBER", accountNumber);
-
-String account =
-actor.recall("ACCOUNT_NUMBER");
-```
-
-Información persistida:
-
-- Usuario generado
-- Contraseña generada
-- Cuenta inicial
-- Cuenta de ahorros creada
-- Saldos
-- Montos de transferencias
-- Montos de pagos
-
----
-
-## Validaciones Implementadas
-
-### Validaciones Matemáticas
-
-Todas las operaciones se validan mediante cálculos dinámicos con BigDecimal.
-
-Ejemplo:
-
-```java
-BigDecimal expectedBalance =
-initialBalance.subtract(transferAmount);
-assertThat(currentBalance).isEqualByComparingTo(expectedBalance);
-```
-
-### Reglas de Negocio
-
-- Apertura correcta de cuentas.
-- Transferencias entre cuentas.
-- Descuento correcto en pagos.
-- Registro de transacciones.
-- Rechazo de préstamos sin fondos suficientes.
-
----
-
-## Buenas Prácticas Aplicadas
-
-✅ Screenplay Pattern
-
-✅ Principio de responsabilidad única
-
-✅ Uso de BigDecimal para operaciones monetarias
-
-✅ Esperas explícitas
-
-✅ Datos únicos por ejecución
-
-✅ Cero uso de Thread.sleep()
-
-✅ Reutilización de componentes
-
-✅ Reportes Serenity
-
-✅ Versionamiento Git con ramas feature
-
----
-
-## Flujo Git Utilizado
+## Flujo de Git
 
 ```text
 main
- └── feature/reto-automatizacion
+ └── feature/automatizacion-parabank
 ```
 
-Proceso seguido:
-
-1. Crear rama feature.
-2. Desarrollo incremental.
-3. Commits descriptivos.
-4. Pull Request hacia main.
-5. Revisión y merge.
-
----
-
-## Autor
-
-Desarrollado como solución al Reto Técnico de Automatización Web – ParaBank utilizando Serenity BDD, Selenium, Cucumber y Java.
+1. Crear la rama hija.
+2. Desarrollar de forma incremental con commits descriptivos.
+3. Abrir el Pull Request o Merge Request hacia `main`.
+4. Revisar y hacer merge.
