@@ -1,9 +1,9 @@
 package com.co.banco.tasks;
 
+import com.co.banco.userinterfaces.AccountsOverviewPage;
 import com.co.banco.userinterfaces.RegistroPage;
 import com.co.banco.userinterfaces.RegistroUsuario;
 import net.serenitybdd.screenplay.Actor;
-import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.actions.Click;
@@ -11,52 +11,57 @@ import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.questions.Text;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 
-import static com.co.banco.userinterfaces.RegistroUsuario.MSG_REGISTRO_EXITOSO;
-import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
-import static org.hamcrest.Matchers.containsString;
-
 
 public class Registro implements Task {
 
+    public static Registro enterCredentials() {
+        return Tasks.instrumented(Registro.class);
+    }
+
     @Override
     public <T extends Actor> void performAs(T actor) {
+
         String unico = String.valueOf(System.currentTimeMillis());
-        String usernameUnico = "stiven" + unico.substring(unico.length() - 6);
+        String usuario = "stiven" + unico;
         String contrasena = "Pwd" + unico.substring(unico.length() - 6);
         String ssn = unico.substring(unico.length() - 9);
 
-actor.attemptsTo(Click.on(RegistroPage.LINK_REGISTER));
-actor.attemptsTo(Enter.theValue("Stiven").into(RegistroUsuario.INPUT_FIRST_NAME));
-actor.attemptsTo(Enter.theValue("Infante").into(RegistroUsuario.INPUT_LAST_NAME));
-actor.attemptsTo(Enter.theValue("Calle 15 # 8-40").into(RegistroUsuario.INPUT_ADDRESS));
-actor.attemptsTo(Enter.theValue("Bogota").into(RegistroUsuario.INPUT_CITY));
-actor.attemptsTo(Enter.theValue("Cundinamarca").into(RegistroUsuario.INPUT_STATE));
-actor.attemptsTo(Enter.theValue("110111").into(RegistroUsuario.INPUT_ZIP_CODE));
-actor.attemptsTo(Enter.theValue("3009876543").into(RegistroUsuario.INPUT_PHONE));
-actor.attemptsTo( Enter.theValue("ssn").into(RegistroUsuario.INPUT_SSN));
-actor.attemptsTo(Enter.theValue(usernameUnico).into(RegistroUsuario.INPUT_USERNAME));
-actor.attemptsTo( Enter.theValue("y1234567").into(RegistroUsuario.INPUT_PASSWORD));
-actor.attemptsTo( Enter.theValue("y1234567").into(RegistroUsuario.INPUT_CONFIRM));
-actor.attemptsTo(Click.on(RegistroUsuario.BTN_REGISTER));
         actor.attemptsTo(
-                WaitUntil.the(
-                        RegistroUsuario.CUENTA_INICIAL,
-                        isVisible()
-                ).forNoMoreThan(5).seconds()
+                Click.on(RegistroPage.LINK_REGISTER),
+
+                WaitUntil.the(RegistroUsuario.INPUT_FIRST_NAME, isVisible())
+                        .forNoMoreThan(10).seconds(),
+
+                Enter.theValue("Stiven").into(RegistroUsuario.INPUT_FIRST_NAME),
+                Enter.theValue("Infante").into(RegistroUsuario.INPUT_LAST_NAME),
+                Enter.theValue("Calle 15 # 8-40").into(RegistroUsuario.INPUT_ADDRESS),
+                Enter.theValue("Bogota").into(RegistroUsuario.INPUT_CITY),
+                Enter.theValue("Cundinamarca").into(RegistroUsuario.INPUT_STATE),
+                Enter.theValue("110111").into(RegistroUsuario.INPUT_ZIP_CODE),
+                Enter.theValue("3009876543").into(RegistroUsuario.INPUT_PHONE),
+                Enter.theValue(ssn).into(RegistroUsuario.INPUT_SSN),
+                Enter.theValue(usuario).into(RegistroUsuario.INPUT_USERNAME),
+                Enter.theValue(contrasena).into(RegistroUsuario.INPUT_PASSWORD),
+                Enter.theValue(contrasena).into(RegistroUsuario.INPUT_CONFIRM),
+
+                Click.on(RegistroUsuario.BTN_REGISTER),
+
+                WaitUntil.the(RegistroUsuario.MSG_REGISTRO_EXITOSO, isVisible())
+                        .forNoMoreThan(10).seconds(),
+
+                Click.on(AccountsOverviewPage.LINK_ACCOUNTS_OVERVIEW),
+
+                WaitUntil.the(RegistroUsuario.CUENTA_INICIAL, isVisible())
+                        .forNoMoreThan(10).seconds()
         );
 
-        String cuentaInicial = Text.of(RegistroUsuario.CUENTA_INICIAL).answeredBy(actor).trim();
+        String cuentaInicial = Text.of(RegistroUsuario.CUENTA_INICIAL)
+                .answeredBy(actor)
+                .trim();
+
         actor.remember("CUENTA_INICIAL", cuentaInicial);
-        actor.remember("USUARIO", usernameUnico);
+        actor.remember("USUARIO", usuario);
         actor.remember("CONTRASENA", contrasena);
-
-    }
-
-public static Registro enterCredentials () {
-        return Tasks.instrumented(Registro.class);
-
-
-
     }
 }

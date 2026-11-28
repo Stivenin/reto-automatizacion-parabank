@@ -4,6 +4,7 @@ import net.serenitybdd.screenplay.targets.Target;
 import org.openqa.selenium.By;
 
 public class OpenAccountPage {
+
     public static final Target LINK_OPEN_NEW_ACCOUNT = Target.the("enlace Open New Account")
             .located(By.linkText("Open New Account"));
 
@@ -12,6 +13,9 @@ public class OpenAccountPage {
 
     public static final Target SELECT_CUENTA_ORIGEN = Target.the("selector cuenta origen")
             .located(By.id("fromAccountId"));
+
+    public static final Target TEXTO_DEPOSITO_MINIMO = Target.the("aviso de depósito mínimo")
+            .located(By.xpath("//p[contains(.,'must be deposited')]"));
 
     public static final Target BTN_OPEN_NEW_ACCOUNT = Target.the("botón Open New Account")
             .located(By.xpath("//input[@value='Open New Account']"));

@@ -4,6 +4,7 @@ import net.serenitybdd.screenplay.targets.Target;
 import org.openqa.selenium.By;
 
 public class AccountsOverviewPage {
+
     public static final Target LINK_ACCOUNTS_OVERVIEW = Target.the("enlace Accounts Overview")
             .located(By.linkText("Accounts Overview"));
 
