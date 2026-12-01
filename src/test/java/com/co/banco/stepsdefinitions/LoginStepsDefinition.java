@@ -36,7 +36,7 @@ public class LoginStepsDefinition {
         OnStage.theActorCalled("Stiven").can(BrowseTheWeb.with(hisDriver));
     }
 
-    @Given("que el usuario accede al formulario de registro de ParaBank")
+    @Given("El usuario accede al formulario de registro de ParaBank")
     public void accederAlPortal() {
         theActorInTheSpotlight().wasAbleTo(
                 Open.url("https://parabank.parasoft.com/parabank/index.htm"),
@@ -44,13 +44,23 @@ public class LoginStepsDefinition {
                         .forNoMoreThan(10).seconds()
         );
     }
+    @Given("el cliente esta registrado en ParaBank")
+    public void clienteRegistrado() {
+        completarRegistro();
+        validarCuentaCreada();
+    }
+
+    @Given("tiene una cuenta de ahorros abierta desde su cuenta inicial")
+    public void cuentaAhorrosAbierta() {
+        abrirCuentaAhorros();
+    }
 
     @When("completa el registro con datos personales y credenciales unicas")
     public void completarRegistro() {
         theActorInTheSpotlight().attemptsTo(Registro.enterCredentials());
     }
 
-    @Then("deberia ver la confirmacion de la cuenta creada")
+    @Then("Ver la confirmacion de la cuenta creada")
     public void validarCuentaCreada() {
         String cuentaInicial = theActorInTheSpotlight().recall("CUENTA_INICIAL");
 
